@@ -86,7 +86,7 @@ public:
         while ( curr_level >= 0 ){
             if (curr_node->VALUE == value){
                 for (int i = curr_node->LEVEL; i >= 0; i--){
-                    prev_node->NEXT_AT[i] = prev_node->NEXT_AT[i]->NEXT_AT[i];
+                    prev_node->NEXT_AT[i] = curr_node->NEXT_AT[i];
                 }
                 delete curr_node;
                 break;
