@@ -1,10 +1,11 @@
 #include <iostream>
 using namespace std;
 
+template<typename T>
 struct Node {
     int LEVEL;
-    int VALUE;
-    Node** NEXT_AT; // NEXT_AT[i] = nodo siguiente del level [i]
+    T VALUE;
+    Node<T>** NEXT_AT;
 
     int randomLevel(int max_level){
         int level = 0;
@@ -12,11 +13,11 @@ struct Node {
         return level;
     };
    
-    Node(int max_level=0, int value=0, bool sentinel = false){
+    Node(int max_level=0, T value = 0, bool sentinel = false){
         if (sentinel) this->LEVEL = max_level;
         else this->LEVEL = randomLevel(max_level);
         this->VALUE = value;
-        this->NEXT_AT = new Node*[LEVEL + 1];
+        this->NEXT_AT = new Node<T>*[LEVEL + 1];
         for (int i = 0; i <= LEVEL; i++) this->NEXT_AT[i] = nullptr;
     }
     
@@ -29,30 +30,31 @@ struct Node {
     };
 };
 
+template<typename T>
 class SkipList{
 private:
-    int MAX_LEVEL; // 0 = nivel raiz
-    Node* SENTINEL;
-    Node* NIL;
+    int MAX_LEVEL;
+    Node<T>* SENTINEL;
+    Node<T>* NIL;
 
 public:
     SkipList(int max_level = 0){
         this->MAX_LEVEL = max_level;
-        this->SENTINEL = new Node(MAX_LEVEL, -2e9, true);
-        this->NIL = new Node(MAX_LEVEL, 2e9, true);
+        this->SENTINEL = new Node<T>(MAX_LEVEL, (T)-2e5, true);
+        this->NIL = new Node<T>(MAX_LEVEL, (T)2e5, true);
         for (int i = MAX_LEVEL; i >= 0; i--) SENTINEL->NEXT_AT[i] = NIL;
     };
 
-    void insert(int value){
-        Node* new_node = new Node(MAX_LEVEL, value);
-        Node* curr_node = SENTINEL;
+    void insert(T value){
+        Node<T>* new_node = new Node<T>(MAX_LEVEL, (T)value);
+        Node<T>* curr_node = SENTINEL;
         int curr_level = new_node->LEVEL;
         while ( curr_level >= 0 ) {
             if (
                 curr_node->NEXT_AT[curr_level] == nullptr ||
                 curr_node->NEXT_AT[curr_level]->VALUE > new_node->VALUE
             ){
-                Node* temp = curr_node->NEXT_AT[curr_level];
+                Node<T>* temp = curr_node->NEXT_AT[curr_level];
                 curr_node->NEXT_AT[curr_level] = new_node;
                 new_node->NEXT_AT[curr_level] = temp;
                 curr_level--;
@@ -61,9 +63,9 @@ public:
         };
     };
 
-    bool search(int value){
+    bool search(T value){
         int curr_level = MAX_LEVEL;
-        Node* curr_node = SENTINEL;
+        Node<T>* curr_node = SENTINEL;
         while ( curr_level >= 0 ){
             if (curr_node->VALUE == value) return true;
             else if (
@@ -77,10 +79,10 @@ public:
         return false;
     };
 
-    void remove(int value){
+    void remove(T value){
         int curr_level = MAX_LEVEL;
-        Node* curr_node = SENTINEL;
-        Node* prev_node = curr_node;
+        Node<T>* curr_node = SENTINEL;
+        Node<T>* prev_node = curr_node;
         while ( curr_level >= 0 ){
             if (curr_node->VALUE == value){
                 for (int i = curr_node->LEVEL; i >= 0; i--){
@@ -102,11 +104,12 @@ public:
         }
     };
 
+    
     void print(){
-        Node* curr_node;
+        Node<T>* curr_node;
         for (int i = MAX_LEVEL; i >= 0; i--){
             curr_node = SENTINEL->NEXT_AT[i];
-            cout << "Piso [" << i << "]: SENTINEL -> ";
+            cout << "Nivel [" << i << "]: SENTINEL -> ";
             while(curr_node->NEXT_AT[i] != nullptr){
                 cout << curr_node->VALUE << " -> ";
                 curr_node = curr_node->NEXT_AT[i];
@@ -117,9 +120,9 @@ public:
     };
 
     ~SkipList(){
-        Node* curr_node = SENTINEL;
+        Node<T>* curr_node = SENTINEL;
         while(curr_node->NEXT_AT[0] != nullptr){
-            Node* delete_node = curr_node;
+            Node<T>* delete_node = curr_node;
             curr_node = curr_node->NEXT_AT[0];
             delete delete_node;
         }
@@ -127,21 +130,26 @@ public:
     };
 };
 
-// TODO: Volver class template el skip_list
 int main()
 {
     srand(time(NULL));
-    SkipList skip_list(10);
-    skip_list.print();
-    skip_list.insert(1);
-    skip_list.insert(2);
-    skip_list.insert(3);
-    skip_list.print();
-    skip_list.remove(1);
-    skip_list.print();
-    skip_list.remove(2);
-    skip_list.print();
-    skip_list.remove(3);
-    skip_list.print();
+    SkipList<int> skip_list1(10);
+    skip_list1.insert(2);
+    skip_list1.insert(20);
+    skip_list1.insert(50);
+    skip_list1.print();
+
+    SkipList<char> skip_list2(10);
+    skip_list2.insert('a');
+    skip_list2.insert('d');
+    skip_list2.insert('b');
+    skip_list2.print();
+
+    SkipList<float> skip_list3(10);
+    skip_list3.insert(22.89f);
+    skip_list3.insert(14.50f);
+    skip_list3.insert(3.14f);
+    skip_list3.print();
+
     return 0;
 }
