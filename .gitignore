@@ -1,4 +1,7 @@
 .venv
 .vscode
+/build
+/pybind11
+/src/DBMS.egg-info
 __pycache__
 *.out

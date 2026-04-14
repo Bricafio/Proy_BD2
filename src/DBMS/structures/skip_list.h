@@ -1,3 +1,6 @@
+#ifndef DBMS_STRUCTURES_SKIPLIST_H
+#define DBMS_STRUCTURES_SKIPLIST_H
+
 #include <iostream>
 using namespace std;
 
@@ -130,26 +133,4 @@ public:
     };
 };
 
-int main()
-{
-    srand(time(NULL));
-    SkipList<int> skip_list1(10);
-    skip_list1.insert(2);
-    skip_list1.insert(20);
-    skip_list1.insert(50);
-    skip_list1.print();
-
-    SkipList<char> skip_list2(10);
-    skip_list2.insert('a');
-    skip_list2.insert('d');
-    skip_list2.insert('b');
-    skip_list2.print();
-
-    SkipList<float> skip_list3(10);
-    skip_list3.insert(22.89f);
-    skip_list3.insert(14.50f);
-    skip_list3.insert(3.14f);
-    skip_list3.print();
-
-    return 0;
-}
+#endif

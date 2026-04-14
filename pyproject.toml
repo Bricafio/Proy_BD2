@@ -1,0 +1,17 @@
+[build-system]
+requires = [
+    "scikit-build-core",
+    "pybind11",
+    "cmake",
+    "ninja"
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "DBMS"
+version = "1.0.0"
+dependencies = [
+    "fastapi[standard]",
+    "uvicorn[standard]",
+    "numpy[standard]"
+]
